@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en-NZ">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shop all stock – Trading cards, booster boxes & accessories NZ | Baydragon</title>
+<meta name="description" content="Browse Baydragon's full range: Pokémon, Magic, Yu‑Gi‑Oh!, One Piece, Riftbound, Gundam and more. Filter by game, product type and availability. NZ‑wide shipping.">
+<link rel="canonical" href="https://www.baydragon.co.nz/shop.html">
+<meta name="theme-color" content="#e8501f">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+<div id="bd-header"></div>
+<main id="main" class="wrap">
+  <div class="page-head" style="padding-bottom:8px">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span>/</span><span id="crumb">Shop</span></nav>
+  </div>
+  <section style="padding:4px 0 20px" aria-label="Shop by game"><div class="chips" id="game-chips"></div></section>
+
+  <section class="shop section" id="shop">
+    <aside class="filters card" id="filters" aria-label="Filters">
+      <div class="filters-head"><span style="font-weight:900;font-stretch:112%;font-size:17px">Filters</span><button class="link-btn" data-clear>Clear all</button></div>
+      <div style="display:flex;flex-direction:column;gap:8px"><span class="eyebrow">Availability</span><div class="seg" id="f-status"></div></div>
+      <label class="check" id="f-sale"><span class="box"></span><span class="lbl">On special</span><span class="n" id="sale-n"></span></label>
+      <div class="checks"><span class="eyebrow" style="margin-bottom:6px">Product type</span><div id="f-type"></div></div>
+      <div class="checks"><span class="eyebrow" style="margin-bottom:6px">Game</span><div id="f-game"></div></div>
+      <div class="checks"><span class="eyebrow" style="margin-bottom:6px">Price</span>
+        <div class="row" style="gap:6px"><input class="input" id="pmin" type="number" min="0" placeholder="Min $" style="width:50%"><input class="input" id="pmax" type="number" min="0" placeholder="Max $" style="width:50%"></div>
+      </div>
+    </aside>
+
+    <div class="results">
+      <div class="results-head">
+        <div class="row" style="align-items:baseline"><h1 class="h2" id="heading">All stock</h1><span class="mono muted" id="count" style="font-size:12px"></span></div>
+        <div class="row" style="gap:8px">
+          <button class="btn btn-sm btn-ghost filter-toggle" aria-controls="filters" id="ft">Filters</button>
+          <label for="sort" style="font-size:12px;color:var(--muted2)">Sort</label>
+          <select class="select" id="sort">
+            <option value="featured">Featured</option>
+            <option value="new">Pre‑orders first</option>
+            <option value="low">Price: low to high</option>
+            <option value="high">Price: high to low</option>
+            <option value="az">Name A–Z</option>
+          </select>
+        </div>
+      </div>
+      <div class="active-chips" id="active"></div>
+      <div class="grid" id="grid"></div>
+      <div class="empty" id="empty" hidden>Nothing matches those filters.<button class="btn btn-sm" data-clear>Clear filters</button></div>
+      <button class="btn btn-ghost" id="more" style="align-self:center;margin-top:8px" hidden></button>
+    </div>
+  </section>
+</main>
+<div id="bd-footer"></div>
+<script src="data/catalogue.js"></script>
+<script src="assets/js/core.js"></script>
+<script src="assets/js/shop.js"></script>
+</body>
+</html>

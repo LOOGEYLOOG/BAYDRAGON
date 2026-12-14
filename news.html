@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en-NZ">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>News – new stock, pre‑orders and announcements | Baydragon</title>
+<meta name="description" content="Baydragon news: pre‑order openings, new stock arrivals, upcoming releases and store announcements.">
+<link rel="canonical" href="https://www.baydragon.co.nz/news.html">
+<meta name="theme-color" content="#e8501f">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+<div id="bd-header"></div>
+<main id="main" class="wrap">
+  <div class="page-head">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span>/</span><span>News</span></nav>
+    <h1 class="h2">News</h1>
+    <p class="lead">Pre‑order openings, new arrivals and store announcements. <a href="#bd-footer" onclick="document.getElementById('news-email').focus();return false;">Get them by email →</a></p>
+  </div>
+  <section class="section" style="display:flex;flex-direction:column;gap:14px;max-width:900px" id="posts"></section>
+</main>
+<div id="bd-footer"></div>
+<script src="data/catalogue.js"></script>
+<script src="assets/js/core.js"></script>
+<script>
+(function () {
+  const { esc, products, game, productUrl } = BD;
+  // Sample posts built from the catalogue. Swap for the news feed / CMS during migration.
+  const by = (pred) => products.filter(pred);
+  const posts = [
+    { date: '2026-12-12', tag: 'New stock', title: 'Pokémon Mega Forces tins have landed', body: 'Dragonite ex, Darkrai ex and Zeraora ex tins are on the shelves at both stores and ready to ship.', items: by(p => /Mega Forces/.test(p.name)), link: 'shop.html?q=mega%20forces' },
+    { date: '2026-12-08', tag: 'Pre‑orders open', title: 'Marvel: Darkhold Destiny pre‑orders are open', body: 'Booster displays, collector boosters, bundles and Commander decks. Lock in your allocation now, or put down a 20% deposit.', items: by(p => /Darkhold/.test(p.name)), link: 'shop.html?q=darkhold' },
+    { date: '2026-12-05', tag: 'Pre‑orders open', title: 'One Piece OP‑20, EB‑06 and PEB‑01 up for pre‑order', body: 'The next One Piece Card Game releases are open for pre‑order with release‑day shipping.', items: by(p => p.game === 'one-piece' && p.status === 'pre-order'), link: 'shop.html?game=one-piece&status=pre-order' },
+    { date: '2026-12-01', tag: 'Store news', title: 'Summer events calendar is live', body: 'Holiday booster draft, prereleases and all our weekly league nights. Reserve your spot online.', items: [], link: 'events.html' },
+  ];
+  document.getElementById('posts').innerHTML = posts.map(p => `<article class="card" style="padding:22px;display:flex;flex-direction:column;gap:10px">
+    <div class="row" style="gap:8px"><span class="pill pill-brand">${esc(p.tag)}</span><time class="mono muted" style="font-size:11px" datetime="${p.date}">${BD.fmtDate(BD.parseDate(p.date), { day: 'numeric', month: 'long', year: 'numeric' })}</time></div>
+    <h2 class="h3" style="font-size:22px"><a href="${p.link}" style="color:var(--ink)">${esc(p.title)}</a></h2>
+    <p class="muted" style="margin:0;line-height:1.6">${esc(p.body)}</p>
+    ${p.items.length ? `<div class="row" style="gap:8px">${p.items.slice(0, 6).map(i => `<a href="${productUrl(i)}" title="${esc(i.name)}" style="width:64px;height:72px;border-radius:8px;background:${game(i.game).t};display:flex;align-items:center;justify-content:center">${i.img ? `<img src="${esc(i.img)}" alt="${esc(i.name)}" style="max-width:85%;max-height:85%;mix-blend-mode:multiply">` : `<b style="color:${game(i.game).c}">${esc(game(i.game).m.split('\n')[0])}</b>`}</a>`).join('')}</div>` : ''}
+    <a href="${p.link}" style="font-weight:700">Read more →</a>
+  </article>`).join('');
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,77 @@
+id,name,game,set,number,rarity,condition,price,qty,image,buy_price,buy_qty,language
+S0001,Charizard,pokemon,Base Set,4/102,Holo Rare,NM,1449.95,4,https://images.pokemontcg.io/base1/4_hires.png,725.00,7,English
+S0002,Blastoise,pokemon,Base Set,2/102,Holo Rare,NM,419.95,3,https://images.pokemontcg.io/base1/2_hires.png,210.00,6,English
+S0003,Blastoise,pokemon,Base Set,2/102,Holo Rare,MP,272.95,3,https://images.pokemontcg.io/base1/2_hires.png,,,English
+S0004,Venusaur,pokemon,Base Set,15/102,Holo Rare,NM,359.95,3,https://images.pokemontcg.io/base1/15_hires.png,180.00,5,English
+S0005,Venusaur,pokemon,Base Set,15/102,Holo Rare,MP,233.95,3,https://images.pokemontcg.io/base1/15_hires.png,,,English
+S0006,Alakazam,pokemon,Base Set,1/102,Holo Rare,NM,139.95,2,https://images.pokemontcg.io/base1/1_hires.png,70.00,3,English
+S0007,Alakazam,pokemon,Base Set,1/102,Holo Rare,LP,118.95,3,https://images.pokemontcg.io/base1/1_hires.png,,,English
+S0008,Alakazam,pokemon,Base Set,1/102,Holo Rare,MP,90.95,2,https://images.pokemontcg.io/base1/1_hires.png,,,English
+S0009,Mewtwo,pokemon,Base Set,10/102,Holo Rare,NM,149.95,1,https://images.pokemontcg.io/base1/10_hires.png,75.00,2,English
+S0010,Mewtwo,pokemon,Base Set,10/102,Holo Rare,LP,127.45,3,https://images.pokemontcg.io/base1/10_hires.png,,,English
+S0011,Mewtwo,pokemon,Base Set,10/102,Holo Rare,MP,97.45,2,https://images.pokemontcg.io/base1/10_hires.png,,,English
+S0012,Gyarados,pokemon,Base Set,6/102,Holo Rare,NM,119.95,0,https://images.pokemontcg.io/base1/6_hires.png,60.00,1,English
+S0013,Gyarados,pokemon,Base Set,6/102,Holo Rare,LP,101.95,3,https://images.pokemontcg.io/base1/6_hires.png,,,English
+S0014,Zapdos,pokemon,Base Set,16/102,Holo Rare,NM,109.95,5,https://images.pokemontcg.io/base1/16_hires.png,55.00,8,English
+S0015,Zapdos,pokemon,Base Set,16/102,Holo Rare,LP,93.45,2,https://images.pokemontcg.io/base1/16_hires.png,,,English
+S0016,Pikachu,pokemon,Base Set,58/102,Common,NM,12.00,4,https://images.pokemontcg.io/base1/58_hires.png,6.00,7,English
+S0017,Charizard-GX,pokemon,Burning Shadows,20/147,Rare Holo GX,NM,84.95,3,https://images.pokemontcg.io/sm3/20_hires.png,42.50,6,English
+S0018,Charizard-GX,pokemon,Burning Shadows,20/147,Rare Holo GX,MP,55.45,3,https://images.pokemontcg.io/sm3/20_hires.png,,,English
+S0019,Umbreon VMAX (Alternate Art),pokemon,Evolving Skies,215/203,Secret Rare,NM,1649.95,2,https://images.pokemontcg.io/swsh7/215_hires.png,825.00,4,English
+S0020,Umbreon VMAX (Alternate Art),pokemon,Evolving Skies,215/203,Secret Rare,MP,1072.45,3,https://images.pokemontcg.io/swsh7/215_hires.png,,,English
+S0021,Charizard ex,pokemon,Scarlet & Violet—151,199/165,Special Illustration Rare,NM,379.95,2,https://images.pokemontcg.io/sv3pt5/199_hires.png,190.00,3,English
+S0022,Charizard ex,pokemon,Scarlet & Violet—151,199/165,Special Illustration Rare,LP,322.95,3,https://images.pokemontcg.io/sv3pt5/199_hires.png,,,English
+S0023,Charizard ex,pokemon,Scarlet & Violet—151,199/165,Special Illustration Rare,MP,246.95,2,https://images.pokemontcg.io/sv3pt5/199_hires.png,,,English
+S0024,Mew ex,pokemon,Scarlet & Violet—151,151/165,Double Rare,NM,9.00,1,https://images.pokemontcg.io/sv3pt5/151_hires.png,4.50,2,English
+S0025,Mew ex,pokemon,Scarlet & Violet—151,151/165,Double Rare,LP,7.50,3,https://images.pokemontcg.io/sv3pt5/151_hires.png,,,English
+S0026,Pikachu,pokemon,Scarlet & Violet—151,025/165,Common,NM,1.50,0,https://images.pokemontcg.io/sv3pt5/25_hires.png,,,English
+S0027,Pikachu,pokemon,Scarlet & Violet—151,025/165,Common,LP,1.50,2,https://images.pokemontcg.io/sv3pt5/25_hires.png,,,English
+S0028,Charizard ex (Shiny),pokemon,Paldean Fates,234/091,Special Illustration Rare,NM,289.95,5,https://images.pokemontcg.io/sv4pt5/234_hires.png,145.00,8,English
+S0029,Charizard ex (Shiny),pokemon,Paldean Fates,234/091,Special Illustration Rare,LP,246.45,2,https://images.pokemontcg.io/sv4pt5/234_hires.png,,,English
+S0030,"Sheoldred, the Apocalypse",magic,Dominaria United,107,Mythic,NM,94.95,4,https://api.scryfall.com/cards/named?exact=Sheoldred%2C%20the%20Apocalypse&set=dmu&format=image&version=normal,47.50,7,English
+S0031,"Sheoldred, the Apocalypse",magic,Dominaria United,107,Mythic,MP,61.95,3,https://api.scryfall.com/cards/named?exact=Sheoldred%2C%20the%20Apocalypse&set=dmu&format=image&version=normal,,,English
+S0032,The One Ring,magic,The Lord of the Rings: Tales of Middle-earth,246,Mythic,NM,119.95,3,https://api.scryfall.com/cards/named?exact=The%20One%20Ring&set=ltr&format=image&version=normal,60.00,5,English
+S0033,The One Ring,magic,The Lord of the Rings: Tales of Middle-earth,246,Mythic,MP,77.95,3,https://api.scryfall.com/cards/named?exact=The%20One%20Ring&set=ltr&format=image&version=normal,,,English
+S0034,"Ragavan, Nimble Pilferer",magic,Modern Horizons 2,138,Mythic,NM,84.95,2,https://api.scryfall.com/cards/named?exact=Ragavan%2C%20Nimble%20Pilferer&set=mh2&format=image&version=normal,42.50,4,English
+S0035,"Ragavan, Nimble Pilferer",magic,Modern Horizons 2,138,Mythic,MP,55.45,3,https://api.scryfall.com/cards/named?exact=Ragavan%2C%20Nimble%20Pilferer&set=mh2&format=image&version=normal,,,English
+S0036,Orcish Bowmasters,magic,The Lord of the Rings: Tales of Middle-earth,103,Rare,NM,54.95,1,https://api.scryfall.com/cards/named?exact=Orcish%20Bowmasters&set=ltr&format=image&version=normal,27.50,3,English
+S0037,Orcish Bowmasters,magic,The Lord of the Rings: Tales of Middle-earth,103,Rare,LP,46.95,3,https://api.scryfall.com/cards/named?exact=Orcish%20Bowmasters&set=ltr&format=image&version=normal,,,English
+S0038,Orcish Bowmasters,magic,The Lord of the Rings: Tales of Middle-earth,103,Rare,MP,35.95,2,https://api.scryfall.com/cards/named?exact=Orcish%20Bowmasters&set=ltr&format=image&version=normal,,,English
+S0039,Fable of the Mirror-Breaker,magic,Kamigawa: Neon Dynasty,141,Rare,NM,37.95,1,https://api.scryfall.com/cards/named?exact=Fable%20of%20the%20Mirror-Breaker&set=neo&format=image&version=normal,19.00,2,English
+S0040,Fable of the Mirror-Breaker,magic,Kamigawa: Neon Dynasty,141,Rare,LP,32.45,3,https://api.scryfall.com/cards/named?exact=Fable%20of%20the%20Mirror-Breaker&set=neo&format=image&version=normal,,,English
+S0041,Thoughtseize,magic,Double Masters,109,Rare,NM,27.95,0,https://api.scryfall.com/cards/named?exact=Thoughtseize&set=2xm&format=image&version=normal,14.00,1,English
+S0042,Thoughtseize,magic,Double Masters,109,Rare,LP,23.95,2,https://api.scryfall.com/cards/named?exact=Thoughtseize&set=2xm&format=image&version=normal,,,English
+S0043,"Nicol Bolas, God-Pharaoh",magic,Hour of Devastation,140,Mythic,NM,9.00,5,https://api.scryfall.com/cards/named?exact=Nicol%20Bolas%2C%20God-Pharaoh&set=hou&format=image&version=normal,4.50,8,English
+S0044,"Nicol Bolas, God-Pharaoh",magic,Hour of Devastation,140,Mythic,LP,7.50,2,https://api.scryfall.com/cards/named?exact=Nicol%20Bolas%2C%20God-Pharaoh&set=hou&format=image&version=normal,,,English
+S0045,Counterspell,magic,Modern Horizons 2,267,Uncommon,NM,3.50,4,https://api.scryfall.com/cards/named?exact=Counterspell&set=mh2&format=image&version=normal,,,English
+S0046,Counterspell,magic,Modern Horizons 2,267,Uncommon,MP,2.50,3,https://api.scryfall.com/cards/named?exact=Counterspell&set=mh2&format=image&version=normal,,,English
+S0047,Sol Ring,magic,Commander Legends,472,Uncommon,NM,4.00,3,https://api.scryfall.com/cards/named?exact=Sol%20Ring&set=cmr&format=image&version=normal,,,English
+S0048,Sol Ring,magic,Commander Legends,472,Uncommon,MP,2.50,3,https://api.scryfall.com/cards/named?exact=Sol%20Ring&set=cmr&format=image&version=normal,,,English
+S0049,Lightning Bolt,magic,Magic 2010,146,Common,NM,4.50,2,https://api.scryfall.com/cards/named?exact=Lightning%20Bolt&set=m10&format=image&version=normal,,,English
+S0050,Lightning Bolt,magic,Magic 2010,146,Common,MP,3.00,3,https://api.scryfall.com/cards/named?exact=Lightning%20Bolt&set=m10&format=image&version=normal,,,English
+S0051,"Cloud, Midgar Mercenary",magic,Final Fantasy,10,Mythic,NM,31.95,1,https://api.scryfall.com/cards/named?exact=Cloud%2C%20Midgar%20Mercenary&set=fin&format=image&version=normal,16.00,3,English
+S0052,"Cloud, Midgar Mercenary",magic,Final Fantasy,10,Mythic,LP,26.95,3,https://api.scryfall.com/cards/named?exact=Cloud%2C%20Midgar%20Mercenary&set=fin&format=image&version=normal,,,English
+S0053,"Cloud, Midgar Mercenary",magic,Final Fantasy,10,Mythic,MP,20.95,2,https://api.scryfall.com/cards/named?exact=Cloud%2C%20Midgar%20Mercenary&set=fin&format=image&version=normal,,,English
+S0054,"Sephiroth, Fabled SOLDIER",magic,Final Fantasy,115,Mythic,NM,44.95,0,https://api.scryfall.com/cards/named?exact=Sephiroth%2C%20Fabled%20SOLDIER&set=fin&format=image&version=normal,22.50,2,English
+S0055,"Sephiroth, Fabled SOLDIER",magic,Final Fantasy,115,Mythic,LP,38.45,3,https://api.scryfall.com/cards/named?exact=Sephiroth%2C%20Fabled%20SOLDIER&set=fin&format=image&version=normal,,,English
+S0056,Blue-Eyes White Dragon,yugioh,Legend of Blue Eyes White Dragon,LOB-001,Ultra Rare,NM,159.95,0,https://images.ygoprodeck.com/images/cards/89631139.jpg,80.00,1,English
+S0057,Blue-Eyes White Dragon,yugioh,Legend of Blue Eyes White Dragon,LOB-001,Ultra Rare,LP,135.95,2,https://images.ygoprodeck.com/images/cards/89631139.jpg,,,English
+S0058,Dark Magician,yugioh,Legend of Blue Eyes White Dragon,LOB-005,Ultra Rare,NM,94.95,5,https://images.ygoprodeck.com/images/cards/46986414.jpg,47.50,7,English
+S0059,Dark Magician,yugioh,Legend of Blue Eyes White Dragon,LOB-005,Ultra Rare,LP,80.95,2,https://images.ygoprodeck.com/images/cards/46986414.jpg,,,English
+S0060,Red-Eyes Black Dragon,yugioh,Legend of Blue Eyes White Dragon,LOB-070,Ultra Rare,NM,69.95,4,https://images.ygoprodeck.com/images/cards/74677422.jpg,35.00,6,English
+S0061,Red-Eyes Black Dragon,yugioh,Legend of Blue Eyes White Dragon,LOB-070,Ultra Rare,MP,45.45,3,https://images.ygoprodeck.com/images/cards/74677422.jpg,,,English
+S0062,Pot of Greed,yugioh,Legend of Blue Eyes White Dragon,LOB-119,Rare,NM,18.00,3,https://images.ygoprodeck.com/images/cards/55144522.jpg,9.00,5,English
+S0063,Pot of Greed,yugioh,Legend of Blue Eyes White Dragon,LOB-119,Rare,MP,11.50,3,https://images.ygoprodeck.com/images/cards/55144522.jpg,,,English
+S0064,Exodia the Forbidden One,yugioh,Legend of Blue Eyes White Dragon,LOB-124,Ultra Rare,NM,119.95,2,https://images.ygoprodeck.com/images/cards/33396948.jpg,60.00,4,English
+S0065,Exodia the Forbidden One,yugioh,Legend of Blue Eyes White Dragon,LOB-124,Ultra Rare,MP,77.95,2,https://images.ygoprodeck.com/images/cards/33396948.jpg,,,English
+S0066,Ash Blossom & Joyous Spring,yugioh,Maximum Crisis,MACR-EN036,Secret Rare,NM,21.95,1,https://images.ygoprodeck.com/images/cards/14558127.jpg,11.00,3,English
+S0067,Ash Blossom & Joyous Spring,yugioh,Maximum Crisis,MACR-EN036,Secret Rare,LP,18.45,3,https://images.ygoprodeck.com/images/cards/14558127.jpg,,,English
+S0068,Ash Blossom & Joyous Spring,yugioh,Maximum Crisis,MACR-EN036,Secret Rare,MP,14.45,2,https://images.ygoprodeck.com/images/cards/14558127.jpg,,,English
+S0069,Infinite Impermanence,yugioh,Flames of Destruction,FLOD-EN077,Secret Rare,NM,16.00,0,https://images.ygoprodeck.com/images/cards/10045474.jpg,8.00,2,English
+S0070,Infinite Impermanence,yugioh,Flames of Destruction,FLOD-EN077,Secret Rare,LP,13.50,3,https://images.ygoprodeck.com/images/cards/10045474.jpg,,,English
+S0071,Called by the Grave,yugioh,Flames of Destruction,FLOD-EN065,Common,NM,1.50,5,https://images.ygoprodeck.com/images/cards/24224830.jpg,,,English
+S0072,Called by the Grave,yugioh,Flames of Destruction,FLOD-EN065,Common,LP,1.50,2,https://images.ygoprodeck.com/images/cards/24224830.jpg,,,English
+S0073,Accesscode Talker,yugioh,Eternity Code,ETCO-EN046,Secret Rare,NM,14.00,5,https://images.ygoprodeck.com/images/cards/86066372.jpg,7.00,7,English
+S0074,Accesscode Talker,yugioh,Eternity Code,ETCO-EN046,Secret Rare,LP,12.00,2,https://images.ygoprodeck.com/images/cards/86066372.jpg,,,English
+S0075,Dark Magician Girl,yugioh,Magician's Force,MFC-000,Secret Rare,NM,84.95,4,https://images.ygoprodeck.com/images/cards/38033121.jpg,42.50,6,English
+S0076,Dark Magician Girl,yugioh,Magician's Force,MFC-000,Secret Rare,MP,55.45,3,https://images.ygoprodeck.com/images/cards/38033121.jpg,,,English

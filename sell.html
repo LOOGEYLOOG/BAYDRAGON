@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en-NZ">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sell your cards – Magic, Yu‑Gi‑Oh! & Pokémon buylist NZ | Baydragon</title>
+<meta name="description" content="Sell your Magic: The Gathering, Yu‑Gi‑Oh! and Pokémon cards to Baydragon. See the cards we're buying, add them to your trade‑in and get paid in cash or bonus store credit.">
+<link rel="canonical" href="https://www.baydragon.co.nz/sell.html">
+<meta name="theme-color" content="#e8501f">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+<div id="bd-header"></div>
+<main id="main" class="wrap">
+  <div class="page-head">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span>/</span><span>Sell to Baydragon</span></nav>
+    <h1 class="h2">Sell your cards to Baydragon</h1>
+    <p class="lead">We buy Magic: The Gathering, Yu‑Gi‑Oh! and Pokémon singles. Add the cards you want to sell to your trade‑in. You can check out the trade‑in on its own, or with things you're buying in the same order.</p>
+  </div>
+
+  <section class="duo" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));margin-bottom:28px">
+    <div class="card" style="padding:18px"><span class="eyebrow">Step 1</span><h2 class="h3" style="margin:6px 0">Find your cards</h2><p class="muted" style="margin:0;line-height:1.5">Search the buylist below. It shows what we pay for Near Mint copies and how many we want.</p></div>
+    <div class="card" style="padding:18px"><span class="eyebrow">Step 2</span><h2 class="h3" style="margin:6px 0">Add to trade‑in</h2><p class="muted" style="margin:0;line-height:1.5">Pick a quantity for each card, or add several cards from the same set. Your trade‑in sits in your cart.</p></div>
+    <div class="card" style="padding:18px"><span class="eyebrow">Step 3</span><h2 class="h3" style="margin:6px 0">Check out</h2><p class="muted" style="margin:0;line-height:1.5">Choose cash or store credit (credit pays <b>+20%</b>). We'll email a confirmation with your trade‑in number.</p></div>
+    <div class="card" style="padding:18px"><span class="eyebrow">Step 4</span><h2 class="h3" style="margin:6px 0">Send your cards</h2><p class="muted" style="margin:0;line-height:1.5">Drop them at either store, or post them to us with your trade‑in number. We grade them and pay out within 3 working days.</p></div>
+  </section>
+
+  <section class="section" style="display:flex;flex-direction:column;gap:14px;padding-top:0">
+    <div class="notice">Sample data: the buy prices below are placeholders until the live buylist and its trade-in pricing rules are imported.</div>
+    <div class="results-head">
+      <h2 class="h3">Cards we're buying</h2>
+      <div class="row" style="gap:8px">
+        <label class="sr-only" for="bq">Search buylist</label><input class="input" id="bq" type="search" placeholder="Search buylist…" style="min-width:220px">
+        <label class="sr-only" for="bg">Game</label><select class="select" id="bg"><option value="">All games</option></select>
+        <label class="sr-only" for="bs">Set</label><select class="select" id="bs"><option value="">All sets</option></select>
+      </div>
+    </div>
+    <div class="table-wrap">
+      <table class="table">
+        <thead><tr><th></th><th>Card</th><th>Set</th><th>No.</th><th>We want</th><th>Cash</th><th>Credit</th><th style="width:190px">Trade in</th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
+    <div class="row" id="set-bulk" hidden></div>
+    <div class="card" id="trade-sum" style="padding:18px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap"></div>
+  </section>
+
+  <section class="section duo">
+    <div class="card" style="padding:24px">
+      <h2 class="h3">Can't find your card?</h2>
+      <p class="muted" style="line-height:1.5">Send us a list of what you have and we'll come back with an offer, usually within one working day.</p>
+      <form id="list-form" class="form" style="grid-template-columns:1fr">
+        <label class="field">Name<input required autocomplete="name"></label>
+        <label class="field">Email<input type="email" required autocomplete="email"></label>
+        <label class="field">Your cards (one per line: name, set, condition)<textarea rows="5" required></textarea></label>
+        <button class="btn" style="justify-self:start">Send list for an offer</button>
+      </form>
+    </div>
+    <div class="card" style="padding:24px">
+      <h2 class="h3">Condition & payment</h2>
+      <p class="muted" style="line-height:1.6">Buy prices are for Near Mint, English copies. We pay 85% of the listed price for Lightly Played cards and 65% for Moderately Played. We don't buy damaged cards. Cash is paid by bank transfer. Store credit goes into your account straight away, and it never expires.</p>
+      <h3 style="margin:16px 0 4px">Posting your cards</h3>
+      <p class="muted" style="line-height:1.6">Sleeve your cards and put them in top loaders or a team bag. Write your trade‑in number on the outside, and send them tracked to: <b>Baydragon Trade‑ins, 533 Blockhouse Bay Road, Blockhouse Bay, Auckland 0600</b>.</p>
+    </div>
+  </section>
+</main>
+<div id="bd-footer"></div>
+<script src="data/catalogue.js"></script>
+<script src="assets/js/core.js"></script>
+<script src="assets/js/sell.js"></script>
+</body>
+</html>

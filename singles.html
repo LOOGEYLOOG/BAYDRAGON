@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en-NZ">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Singles – Search Pokémon, Magic & Yu‑Gi‑Oh! cards NZ | Baydragon</title>
+<meta name="description" content="Search Baydragon's trading card database: individual Pokémon, Magic: The Gathering and Yu‑Gi‑Oh! singles by name, set, rarity, number and condition. Condition-checked and shipped NZ‑wide.">
+<link rel="canonical" href="https://www.baydragon.co.nz/singles.html">
+<meta name="theme-color" content="#e8501f">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+<div id="bd-header"></div>
+<main id="main" class="wrap">
+  <div class="page-head">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span>/</span><span>Singles</span></nav>
+    <h1 class="h2">Singles database</h1>
+    <p class="lead">Every card is condition-checked by our team and shipped sleeved in a top loader. Cards under $20 can go by low-cost untracked card post.</p>
+    <div class="notice" id="sample-note">Sample data: these are real cards, but the prices and quantities are placeholders until the live card database is imported.</div>
+  </div>
+
+  <section class="section" style="display:flex;flex-direction:column;gap:14px">
+    <form class="toolbar" id="filters" role="search">
+      <label class="sr-only" for="sq">Card name</label>
+      <input class="input" id="sq" type="search" placeholder="Card name, set or number…" style="flex:1;min-width:200px">
+      <label class="sr-only" for="sg">Game</label><select class="select" id="sg"><option value="">All games</option></select>
+      <label class="sr-only" for="ss">Set</label><select class="select" id="ss"><option value="">All sets</option></select>
+      <label class="sr-only" for="sr">Rarity</label><select class="select" id="sr"><option value="">All rarities</option></select>
+      <label class="sr-only" for="sc">Condition</label><select class="select" id="sc"><option value="">Any condition</option><option value="NM">Near Mint</option><option value="LP">Lightly Played</option><option value="MP">Moderately Played</option></select>
+      <label class="check" style="width:auto"><input type="checkbox" id="instock" checked style="accent-color:#17151a"> <span class="lbl">In stock only</span></label>
+      <label class="sr-only" for="ssort">Sort</label>
+      <select class="select" id="ssort"><option value="name">Name A–Z</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option><option value="new">Recently added</option></select>
+    </form>
+    <div class="row" style="justify-content:space-between"><span class="mono muted" id="count" style="font-size:12px"></span><span class="muted" style="font-size:12px">NM = Near Mint · LP = Lightly Played · MP = Moderately Played</span></div>
+    <div class="table-wrap">
+      <table class="table" id="tbl">
+        <thead><tr><th></th><th>Card</th><th>Set</th><th>No.</th><th>Rarity</th><th>Cond.</th><th>Price</th><th>Stock</th><th style="width:170px">Buy</th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
+    <div class="empty" id="empty" hidden>No cards match. Try a different name, or <a href="sell.html">sell us yours</a>.</div>
+    <div class="pager" id="pager"></div>
+  </section>
+</main>
+<div id="bd-footer"></div>
+<script src="data/catalogue.js"></script>
+<script src="assets/js/core.js"></script>
+<script src="assets/js/singles.js"></script>
+</body>
+</html>
