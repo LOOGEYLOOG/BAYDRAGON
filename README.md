@@ -47,7 +47,7 @@ node tools/build-data.mjs   # rebuilds data/catalogue.js, sitemap.xml, robots.tx
 | `data/source/products.csv` | 93 products: the product set from the Shop v3 design. 57 of them are mapped to their **real legacy product IDs** and CDN images, plus the Digimon volume‑pricing example from the audit | Names, prices and images come from the design. Stock numbers and release dates are **placeholders** |
 | `data/source/singles.csv` | 76 rows (36 real cards × conditions) for the card database and buylist | Cards, sets, numbers and rarities are real. Prices, quantities and buy prices are **placeholders** |
 | `data/source/legacy-urls.csv` | All 1,036 discovered product URLs (from `BayDragon_Discovered_Product_URLs.csv`) | Real |
-| `data/source/images.csv` | 58 confirmed CDN image URLs (57 item photos, 1 stock‑line photo). These override the guessed URL for the matching product | Real. Item photos are `_small.jpg`, stock‑line photos `_large.jpg`, so every item image now defaults to `_small` |
+| `data/source/images.csv` | 58 confirmed CDN image URLs (57 item photos, 1 stock‑line photo). These override the guessed URL for the matching product | Real. Marks which catalogue items have a photo. Item photos load as `_large.jpg` first (as in the V3 design) and fall back to the confirmed `_small.jpg` |
 | `data/source/catalogue-names.csv` | `id, name, status` for 181 legacy products, read from the live site's newest listings per game | Real names. Every other legacy product shows its code until the export arrives |
 
 **To load the real inventory**, export the current database to these same columns and re-run the build:
@@ -60,7 +60,7 @@ node tools/build-data.mjs   # rebuilds data/catalogue.js, sitemap.xml, robots.tx
 
 The audit recommends this export because the full inventory can't be read reliably from the public site. The live site also returns `403` to automated requests, so the catalogue was not scraped.
 
-`tools/seed-singles.mjs` regenerates the sample singles. Product images load from `cdn.baydragon.co.nz`: item photos as `_small.jpg`, stock‑line photos as `_large.jpg` (falling back to `_small`), with a placeholder if both fail. Card art loads from Scryfall, pokemontcg.io and YGOPRODeck.
+`tools/seed-singles.mjs` regenerates the sample singles. Product images load from `cdn.baydragon.co.nz` as `_large.jpg`, falling back to `_small.jpg`, then a placeholder. Card art loads from Scryfall, pokemontcg.io and YGOPRODeck.
 
 ### How the 11-digit product code is read
 
