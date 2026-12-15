@@ -128,7 +128,7 @@ const listings = [...listingIds].map(([id, x]) => {
   if (n?.status) o.status = n.status;
   if (x.lines.length) o.lines = x.lines;
   if (x.cards.length) o.cards = x.cards;
-  o.img = x.lines.length && !map.some(m => m[0] === 'item' && m[1] === id) && !IMG[id] ? lineImg(cat, x.lines[0]) : itemImg(id);
+  if (IMG[id]) o.img = IMG[id]; // catalogue listings only get a photo when it is a confirmed URL
   return o;
 }).sort((a, b) => (!!b.name - !!a.name) || b.id.slice(6).localeCompare(a.id.slice(6)) || a.id.localeCompare(b.id));
 

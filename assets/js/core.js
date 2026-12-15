@@ -196,7 +196,7 @@
   // ---------- Product card ----------
   function listingCard(p) {
     const g = game(p.game), st = STATUS[p.status] || STATUS.listed;
-    const media = `<img src="${esc(p.img)}" alt="${esc(p.named ? p.name + ' – ' + g.full + ' NZ' : '')}" width="400" height="448" loading="lazy" decoding="async" data-ph="${esc(placeholder(g, TYPES[p.type] || 'Product'))}">`;
+    const media = p.img ? `<img src="${esc(p.img)}" alt="${esc(p.named ? p.name + ' – ' + g.full + ' NZ' : '')}" width="400" height="448" loading="lazy" decoding="async" data-ph="${esc(placeholder(g, TYPES[p.type] || 'Product'))}">` : placeholder(g, TYPES[p.type] || 'Product');
     return `<article class="p p-listing">
       <a class="p-img" href="${productUrl(p)}" style="background:${g.t}" tabindex="-1" aria-hidden="true">${media}<span class="tag" style="background:${st.c}">${st.label}</span></a>
       <div class="p-body">
