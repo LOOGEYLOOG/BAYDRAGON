@@ -59,7 +59,7 @@
       const title = l.name + (lineParam ? ' · stock line ' + lineParam : cardParam ? ' · card ' + cardParam : '');
       const url = SITE + 'product.html?id=' + l.id + (lineParam ? '&line=' + lineParam : cardParam ? '&card=' + cardParam : '');
       document.title = `${title} | ${g.full} NZ | Baydragon`;
-      setMeta('meta[name="description"]', 'content', `${title} – ${g.full} at Baydragon NZ. Ask us for price and availability, or visit our Botany and Blockhouse Bay stores.`);
+      setMeta('meta[name="description"]', 'content', `${title} – ${g.full} at Baydragon NZ. Ask us for price and availability, or visit our Botany store.`);
       setMeta('link[rel="canonical"]', 'href', url);
       if (!l.named) { const r = document.createElement('meta'); r.name = 'robots'; r.content = 'noindex'; document.head.appendChild(r); }
       $('#crumbs').insertAdjacentHTML('beforeend', `<span>/</span><a href="shop.html?game=${l.game}">${esc(g.label)}</a><span>/</span><span>${esc(l.name)}</span>`);
@@ -159,7 +159,7 @@
           <span>Pay in full, or secure it with a 20% deposit (${money(sub * .2)}) and pay the balance before release. We ship on release day; cancel for a full refund any time before it ships.</span>
         </div>` : `<div class="box">
           <div class="row" style="gap:8px"><span style="width:9px;height:9px;border-radius:999px;background:${si.color}"></span><b style="font-size:15px;color:${si.color}">${soldOut ? 'Sold out — order now on backorder' : si.line + (p.total <= 3 ? ' — order soon' : ' · ready to ship')}</b></div>
-          <div class="stores3">${[['Online warehouse', p.stock[0]], ['Botany store', p.stock[1]], ['Blockhouse Bay', p.stock[2]]].map(([l, q]) => `<div><span>${l}</span><b style="color:${qc(q)}">${q === 0 ? 'Sold out' : q}</b></div>`).join('')}</div>
+          <div class="stores3">${[['Online warehouse', p.stock[0]], ['Botany store', p.stock[1]]].map(([l, q]) => `<div><span>${l}</span><b style="color:${qc(q)}">${q === 0 ? 'Sold out' : q}</b></div>`).join('')}</div>
           ${soldOut ? '<span style="font-size:12px;color:#6b6570">Backorders ship as soon as our next delivery lands. We\'ll email you with an ETA.</span>' : ''}
         </div>`}
         <div class="row" style="align-items:stretch">
@@ -173,7 +173,6 @@
             <div><b>${isPre ? 'NZ courier on release day' : 'Standard NZ courier'}</b><b style="text-align:right">${free ? 'Free' : money(BD.SHIPPING.standard)}</b><small>${isPre ? 'Dispatched ' + (p.rel ? BD.fmtDate(p.rel) : 'on release') + ' · 1–3 working days after' : 'Order by 2pm, ships ' + BD.fmtDate(ship, { weekday: 'short', day: 'numeric', month: 'short' }) + ' · 1–3 working days'}</small></div>
             <div><b>Rural delivery</b><b style="text-align:right">${free ? '+$5.00' : money(BD.SHIPPING.rural)}</b><small>Add 1–2 working days</small></div>
             <div><b>Click & collect · Botany</b><b style="text-align:right">Free</b><small>${isPre ? 'Ready from release day' : p.stock[1] ? 'Ready in 2 hours' : 'Ready in 1–2 days'}</small></div>
-            <div><b>Click & collect · Blockhouse Bay</b><b style="text-align:right">Free</b><small>${isPre ? 'Ready from release day' : p.stock[2] ? 'Ready in 2 hours' : 'Ready in 1–2 days'}</small></div>
           </div>
         </div>
         <a href="mailto:?subject=${encodeURIComponent(p.name + ' at Baydragon')}&body=${encodeURIComponent('Check this out: ' + url)}" style="font-size:13px;font-weight:700">Email this to a friend →</a>

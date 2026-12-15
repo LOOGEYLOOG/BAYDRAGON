@@ -191,7 +191,7 @@ button{cursor:pointer}
 .box-pre{background:var(--pre-soft);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:10px;color:#3d5a66;font-size:12px;line-height:1.5}
 .bar{height:7px;border-radius:999px;background:#fff;overflow:hidden}.bar i{display:block;height:100%;background:var(--pre);border-radius:999px}
 .box{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:10px}
-.stores3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.stores3{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .stores3 div{display:flex;flex-direction:column;gap:2px;padding:9px 10px;border-radius:10px;background:#f5f2ee}
 .stores3 span{font-size:11px;color:#6b6570}.stores3 b{font-size:15px}
 .qty{display:flex;align-items:center;border:1px solid #d8d2ca;border-radius:999px;background:#fff}
@@ -330,7 +330,7 @@ details.faq p{margin:0 0 14px}
   .dark{padding:20px}
   .ev{grid-template-columns:46px 1fr;}
   .ev > a{grid-column:2;justify-self:start}
-  .stores3{grid-template-columns:1fr 1fr 1fr;gap:4px}
+  .stores3{grid-template-columns:1fr 1fr;gap:4px}
 }
 
 /* Catalogue listings (legacy products waiting for price + stock from the export) */
@@ -356,3 +356,4 @@ details.faq p{margin:0 0 14px}
 .pay-logo img{height:22px;width:auto;display:block}
 .fb{display:inline-flex;align-items:center;gap:8px;color:#5b5560}
 .fb img{border-radius:4px}
+img.store-photo{display:block;width:100%;height:260px;object-fit:cover;background:#efebe5}

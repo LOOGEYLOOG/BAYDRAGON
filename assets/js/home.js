@@ -4,14 +4,14 @@
 
   // ---------- Featured banner ----------
   const FEAT_KEYS = ['Unova Heavy Hitters', 'Delta Reign Build', 'Strongest Warriors [OP-17]', 'Merfolk Regiment', 'Spiritforged', 'Icons 2027', 'Mega Forces Dragonite', 'Dominance Of God Booster Box', 'Darkhold Destiny', 'Ultra Premium Day Collection', 'Ahsha- Special', 'Dueling Mirrors'];
-  const FEAT = FEAT_KEYS.map(k => products.find(p => p.name.includes(k) && p.img)).filter(Boolean);
+  const FEAT = FEAT_KEYS.map(k => products.find(p => p.name.includes(k) && p.hero) || products.find(p => p.name.includes(k) && p.img)).filter(Boolean);
   const MS = 4800;
   let bn = 0, timer, paused = false;
   const banner = $('#banner');
   const shortName = n => n.replace(/^(Pokémon TCG:?|Magic: the Gathering -|One Piece Card Game:|Riftbound: League of Legends TCG -|Star Wars Unlimited -|\[Cardfight!! Vanguard\])\s*/i, '');
 
   function tile(p, cls, style) {
-    return `<div class="tile ${cls || ''}" style="${style}"><img src="${esc(p.img)}" alt="${cls ? esc(p.name) : ''}"></div>`;
+    return `<div class="tile ${cls || ''}" style="${style}"><img src="${esc(p.hero || p.img)}" alt="${cls ? esc(p.name) : ''}"></div>`;
   }
   function renderBanner() {
     if (!FEAT.length) { banner.hidden = true; return; }

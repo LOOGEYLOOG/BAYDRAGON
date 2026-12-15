@@ -62,7 +62,7 @@
     const rows = [
       ['Subtotal', money(t.sub)],
       ...(t.savings > 0.005 ? [['Includes volume savings of', money(t.savings), '#c93d12']] : []),
-      ...(t.buy.length ? [['Shipping', step < 2 && co.ship !== 'collect-botany' && co.ship !== 'collect-bbay' ? (t.ship ? money(t.ship) : 'Free') : t.ship ? money(t.ship) : 'Free']] : []),
+      ...(t.buy.length ? [['Shipping', step < 2 && co.ship !== 'collect-botany' ? (t.ship ? money(t.ship) : 'Free') : t.ship ? money(t.ship) : 'Free']] : []),
       ...(t.tradeOffset ? [['Trade‑in credit', '−' + money(t.tradeOffset), '#2f7d4f']] : []),
       ...(t.credit ? [['Store credit', '−' + money(t.credit), '#2f7d4f']] : []),
       ...(t.dueLater ? [['Pre‑order balance due later', '−' + money(t.dueLater), '#1580a0']] : []),
@@ -132,9 +132,8 @@
           ${radio('ship', 'rural', `Rural delivery — ${t.sub >= SHIPPING.freeOver ? '$5.00' : money(SHIPPING.rural)}`, 'Tracked, add 1–2 working days.', co.ship)}
           ${cards ? radio('ship', 'cards', `Card post (untracked) — ${money(SHIPPING.cards)}`, 'Low-cost letter post for singles only. Orders under $20. Not tracked.', co.ship) : ''}
           ${radio('ship', 'collect-botany', 'Click & collect — Botany', 'Free. We\'ll text you when it\'s ready, usually within 2 hours.', co.ship)}
-          ${radio('ship', 'collect-bbay', 'Click & collect — Blockhouse Bay', 'Free. We\'ll text you when it\'s ready, usually within 2 hours.', co.ship)}
           ${t.pre.length ? '<span class="muted" style="font-size:12px">Pre‑orders ship (or are ready to collect) on release day. Backorders ship as soon as stock arrives.</span>' : ''}`
-        : '<span class="muted">Trade‑in only — nothing to deliver. Drop your cards at either store or post them to us (address on the confirmation).</span>'}
+        : '<span class="muted">Trade‑in only — nothing to deliver. Drop your cards at our Botany store or post them to us (address on the confirmation).</span>'}
       </div>`;
     } else {
       const collect = co.ship.startsWith('collect');
@@ -213,7 +212,7 @@
       <h2 class="h2" style="font-size:28px">Order received</h2>
       <p class="muted" style="margin:0;line-height:1.6">A confirmation would normally be emailed to <b>${esc(co.d.email || '')}</b>, followed by a shipping email with tracking once it's dispatched.
       ${order.pay === 'bank' ? `<br><br><b>Bank transfer:</b> please use <b>${no}</b> as your reference. Our account details are in your confirmation email.` : ''}
-      ${order.trade ? `<br><br><b>Trade‑in:</b> write <b>${no}</b> on your package and drop it at either store or post it to 533 Blockhouse Bay Road, Blockhouse Bay, Auckland 0600.` : ''}
+      ${order.trade ? `<br><br><b>Trade‑in:</b> write <b>${no}</b> on your package and drop it at our Botany store or post it to Baydragon, Unit 41a, 277 Te Irirangi Drive, Flat Bush, Auckland 2019.` : ''}
       ${order.deposit ? `<br><br><b>Pre‑order balance:</b> ${money(order.dueLater)} is due before release. We'll email you a reminder.` : ''}</p>
       ${t.points ? `<span class="points" style="align-self:flex-start">+${t.points} bonus points${a ? ' added to your account' : ' — sign in next time to collect them'}</span>` : ''}
       <div class="row"><a class="btn" href="${a ? 'account.html' : 'shop.html'}">${a ? 'View my orders' : 'Keep shopping'}</a><a class="btn btn-ghost" href="index.html">Home</a></div>

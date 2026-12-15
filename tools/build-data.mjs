@@ -50,18 +50,24 @@ const itemImg = id => `${CDN}${id.slice(0, 2)}/item/${id.slice(2)}_large.jpg`;
 const lineImg = (cat, line) => IMG['line:' + line] || `${CDN}${cat}/line/${line}_large.jpg`;
 
 // ---- Products -------------------------------------------------------------
+// High-resolution photos kept in the repo (data/source/photos.csv): 'product' replaces the
+// CDN photo everywhere, 'hero' is used only by the homepage slider.
+const PHOTOS = {};
+for (const r of read('photos.csv')) (PHOTOS[r.product_id] = PHOTOS[r.product_id] || {})[r.use] = r.file;
 const products = read('products.csv').map(p => {
   let img = '';
   if (p.image === 'line' && p.line) img = lineImg('01', p.line);
   else if (p.image === 'item' && /^\d{11}$/.test(p.id)) img = itemImg(p.id);
   else if (!p.image && IMG[p.id]) img = IMG[p.id];
   else if (/^https?:/.test(p.image)) img = p.image;
+  const photo = PHOTOS[p.id] || {};
+  if (photo.product) img = photo.product;
   return {
     id: p.id, line: p.line || undefined, name: p.name, game: p.game, type: p.type,
     price: num(p.price), was: num(p.compare_at) || undefined, status: p.status,
     release: p.release || undefined,
-    stock: [num(p.stock_online) || 0, num(p.stock_botany) || 0, num(p.stock_bbay) || 0],
-    img: img || undefined, limit: num(p.limit) || 10,
+    stock: [num(p.stock_online) || 0, num(p.stock_botany) || 0],
+    img: img || undefined, hero: photo.hero || undefined, limit: num(p.limit) || 10,
     tiers: p.tiers ? p.tiers.split('|').map(t => { const [min, price] = t.split(':'); return [Number(min), Number(price)]; }) : undefined,
     desc: p.description || undefined,
   };

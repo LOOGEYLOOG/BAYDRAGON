@@ -3,24 +3,24 @@
   // Weekly recurring events. day: 0=Sun … 6=Sat
   const WEEKLY = [
     { day: 1, time: '6:00pm', store: 'Botany', game: 'one-piece', title: 'One Piece Weekly Tournament', fee: 10 },
-    { day: 2, time: '6:00pm', store: 'Blockhouse Bay', game: 'pokemon', title: 'Pokémon League Night', fee: 5 },
-    { day: 3, time: '6:00pm', store: 'Blockhouse Bay', game: 'yugioh', title: 'Yu‑Gi‑Oh! OTS Night', fee: 10 },
+    { day: 2, time: '6:00pm', store: 'Botany', game: 'pokemon', title: 'Pokémon League Night', fee: 5 },
+    { day: 3, time: '6:00pm', store: 'Botany', game: 'yugioh', title: 'Yu‑Gi‑Oh! OTS Night', fee: 10 },
     { day: 3, time: '6:30pm', store: 'Botany', game: 'riftbound', title: 'Riftbound Nexus Night', fee: 10 },
     { day: 4, time: '6:00pm', store: 'Botany', game: 'digimon', title: 'Digimon Weekly', fee: 10 },
-    { day: 4, time: '6:30pm', store: 'Blockhouse Bay', game: 'other', title: 'Flesh and Blood Armory', fee: 15 },
-    { day: 5, time: '6:30pm', store: 'Blockhouse Bay', game: 'magic', title: 'Friday Night Magic — Standard', fee: 10 },
+    { day: 4, time: '6:30pm', store: 'Botany', game: 'other', title: 'Flesh and Blood Armory', fee: 15 },
+    { day: 5, time: '6:30pm', store: 'Botany', game: 'magic', title: 'Friday Night Magic — Standard', fee: 10 },
     { day: 5, time: '6:30pm', store: 'Botany', game: 'magic', title: 'Friday Night Magic — Commander', fee: 10 },
     { day: 6, time: '12:00pm', store: 'Botany', game: 'pokemon', title: 'Pokémon League Challenge', fee: 15 },
-    { day: 6, time: '1:00pm', store: 'Blockhouse Bay', game: 'gundam', title: 'Gundam Card Game Battle', fee: 10 },
+    { day: 6, time: '1:00pm', store: 'Botany', game: 'gundam', title: 'Gundam Card Game Battle', fee: 10 },
     { day: 0, time: '1:00pm', store: 'Botany', game: 'yugioh', title: 'Yu‑Gi‑Oh! Sunday Locals', fee: 10 },
-    { day: 0, time: '12:00pm', store: 'Blockhouse Bay', game: 'vanguard', title: 'Cardfight!! Vanguard Fight Club', fee: 5 },
+    { day: 0, time: '12:00pm', store: 'Botany', game: 'vanguard', title: 'Cardfight!! Vanguard Fight Club', fee: 5 },
   ];
   // One-off events (yyyy-mm-dd)
   const SPECIAL = [
     { date: '2026-12-19', time: '11:00am', store: 'Botany', game: 'magic', title: 'Holiday Booster Draft — 36 booster prize pool', fee: 35, cap: 32 },
-    { date: '2026-12-20', time: '12:00pm', store: 'Blockhouse Bay', game: 'pokemon', title: 'Mega Evolution Prerelease', fee: 45, cap: 24 },
+    { date: '2026-12-20', time: '12:00pm', store: 'Botany', game: 'pokemon', title: 'Mega Evolution Prerelease', fee: 45, cap: 24 },
     { date: '2027-01-10', time: '1:00pm', store: 'Botany', game: 'one-piece', title: 'One Piece OP‑18 Release Event', fee: 30, cap: 32 },
-    { date: '2027-01-17', time: '11:00am', store: 'Blockhouse Bay', game: 'magic', title: 'Marvel: Darkhold Destiny Prerelease', fee: 60, cap: 40 },
+    { date: '2027-01-17', time: '11:00am', store: 'Botany', game: 'magic', title: 'Marvel: Darkhold Destiny Prerelease', fee: 60, cap: 40 },
     { date: '2027-01-18', time: '11:00am', store: 'Botany', game: 'magic', title: 'Marvel: Darkhold Destiny Prerelease', fee: 60, cap: 40 },
     { date: '2027-01-31', time: '11:00am', store: 'Botany', game: 'riftbound', title: 'Riftbound Regional Qualifier', fee: 40, cap: 64 },
   ];

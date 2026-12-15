@@ -47,12 +47,13 @@ node tools/build-data.mjs   # rebuilds data/catalogue.js, sitemap.xml, robots.tx
 | `data/source/products.csv` | 93 products: the product set from the Shop v3 design. 57 of them are mapped to their **real legacy product IDs** and CDN images, plus the Digimon volume‑pricing example from the audit | Names, prices and images come from the design. Stock numbers and release dates are **placeholders** |
 | `data/source/singles.csv` | 76 rows (36 real cards × conditions) for the card database and buylist | Cards, sets, numbers and rarities are real. Prices, quantities and buy prices are **placeholders** |
 | `data/source/legacy-urls.csv` | All 1,036 discovered product URLs (from `BayDragon_Discovered_Product_URLs.csv`) | Real |
+| `data/source/photos.csv` | High-resolution photos kept in `assets/img/`: 42 product photos (`use=product`, shown everywhere) and 12 homepage slider photos (`use=hero`). Each row records the source image URL and page. Resized to 1200 px WebP | From TCG stores' product pages, checked by hand. Confirm you may use them, or swap in distributor press images with the same file names |
 | `data/source/images.csv` | 58 confirmed CDN image URLs (57 item photos, 1 stock‑line photo). These override the guessed URL for the matching product | Real. Marks which catalogue items have a photo. Item photos load as `_large.jpg` first (as in the V3 design) and fall back to the confirmed `_small.jpg` |
 | `data/source/catalogue-names.csv` | `id, name, status` for 181 legacy products, read from the live site's newest listings per game | Real names. Every other legacy product shows its code until the export arrives |
 
 **To load the real inventory**, export the current database to these same columns and re-run the build:
 
-- `products.csv`: `id, line, name, game, type, price, compare_at, status, release, stock_online, stock_botany, stock_bbay, image, limit, tiers, description`
+- `products.csv`: `id, line, name, game, type, price, compare_at, status, release, stock_online, stock_botany, image, limit, tiers, description`
   - `id` is the 11‑digit legacy product ID (keep the leading zero), so old URLs keep working.
   - `tiers` looks like `2:201.00|6:188.00` (minimum quantity : unit price).
   - `image` is `item`, `line` or a full URL.
@@ -86,7 +87,7 @@ These parts of the audit (sections 6, 7 and 12) can't be done in a static front 
 - **Payments:** card gateway, Afterpay, Laybuy, deposit and balance collection. Checkout stops before any payment and says so.
 - **Accounts:** real sign-in, password hashing and migration, password reset emails, 4‑week sessions.
 - **Balances:** migrating customer **bonus points, store credit, outstanding pre‑orders and deposits** (critical).
-- **Inventory:** live stock and POS sync for both stores; backorder handling.
+- **Inventory:** live stock and POS sync for the Botany store; backorder handling.
 - **Shipping:** courier APIs (NZ Post / CourierPost, Aramex) for live freight quotes and tracking.
 - **Emails:** order confirmation, shipping notification, trade‑in confirmation, pre‑order reminders, newsletter platform.
 - **Trade‑ins:** buylist pricing rules and payout.
