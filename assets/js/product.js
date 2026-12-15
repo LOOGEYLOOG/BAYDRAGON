@@ -44,7 +44,7 @@
       <div class="row" style="justify-content:space-between;align-items:baseline"><h2 class="h3" style="margin:0">Stock lines &amp; singles</h2><span class="muted" style="font-size:12px">${lines.length} stock line${lines.length === 1 ? '' : 's'} · ${cards.length} single${cards.length === 1 ? '' : 's'}</span></div>
       <div class="variants">
         ${link('main', base, 'Main product', esc(item.id), item.img)}
-        ${lines.map(l => link('l' + l, base + '&line=' + encodeURIComponent(l), 'Stock line ' + esc(l), 'Photo of this exact copy', `${CDN}${item.id.slice(0, 2)}/line/${l}_small.jpg`)).join('')}
+        ${lines.map(l => link('l' + l, base + '&line=' + encodeURIComponent(l), 'Stock line ' + esc(l), 'Photo of this exact copy', `${CDN}${item.id.slice(0, 2)}/line/${l}_large.jpg`)).join('')}
         ${cards.map(c => link('c' + c, base + '&card=' + encodeURIComponent(c), 'Single · card ' + esc(c), 'Graded or individual card', '')).join('')}
       </div></div></section>`;
   }
