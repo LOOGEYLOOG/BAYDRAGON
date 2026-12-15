@@ -44,7 +44,7 @@
       <div class="row" style="justify-content:space-between;align-items:baseline"><h2 class="h3" style="margin:0">Stock lines &amp; singles</h2><span class="muted" style="font-size:12px">${lines.length} stock line${lines.length === 1 ? '' : 's'} · ${cards.length} single${cards.length === 1 ? '' : 's'}</span></div>
       <div class="variants">
         ${link('main', base, 'Main product', esc(item.id), item.img)}
-        ${lines.map(l => link('l' + l, base + '&line=' + encodeURIComponent(l), 'Stock line ' + esc(l), 'Photo of this exact copy', `${CDN}${item.id.slice(0, 2)}/line/${l}_large.jpg`)).join('')}
+        ${lines.map(l => link('l' + l, base + '&line=' + encodeURIComponent(l), 'Stock line ' + esc(l), 'Stock line', '')).join('')}
         ${cards.map(c => link('c' + c, base + '&card=' + encodeURIComponent(c), 'Single · card ' + esc(c), 'Graded or individual card', '')).join('')}
       </div></div></section>`;
   }
@@ -55,7 +55,7 @@
     if (l) {
       const g = game(l.game), st = STATUS[l.status] || STATUS.listed;
       const legacyPath = (lineParam && BD.legacyPathOf[l.id + ':' + lineParam]) || (cardParam && BD.legacyPathOf[l.id + ':' + cardParam]) || l.legacy;
-      const img = lineParam ? `${CDN}${l.id.slice(0, 2)}/line/${lineParam}_large.jpg` : l.img;
+      const img = lineParam ? '' : l.img;
       const title = l.name + (lineParam ? ' · stock line ' + lineParam : cardParam ? ' · card ' + cardParam : '');
       const url = SITE + 'product.html?id=' + l.id + (lineParam ? '&line=' + lineParam : cardParam ? '&card=' + cardParam : '');
       document.title = `${title} | ${g.full} NZ | Baydragon`;
@@ -64,7 +64,7 @@
       if (!l.named) { const r = document.createElement('meta'); r.name = 'robots'; r.content = 'noindex'; document.head.appendChild(r); }
       $('#crumbs').insertAdjacentHTML('beforeend', `<span>/</span><a href="shop.html?game=${l.game}">${esc(g.label)}</a><span>/</span><span>${esc(l.name)}</span>`);
       root.innerHTML = `<article class="pd">
-        <div class="pd-media" style="background:${g.t}">${cardParam ? BD.placeholder(g, 'Single card', 40, 'width:46%;border-top-width:7px;padding:18px') : `<img src="${esc(img)}" alt="${esc(l.named ? title + ' – ' + g.full : '')}" width="800" height="800" data-ph="${esc(BD.placeholder(g, TYPES[l.type] || 'Product', 40, 'width:46%;border-top-width:7px;padding:18px'))}">`}
+        <div class="pd-media" style="background:${g.t}">${cardParam || !img ? BD.placeholder(g, cardParam ? 'Single card' : TYPES[l.type] || 'Product', 40, 'width:46%;border-top-width:7px;padding:18px') : `<img src="${esc(img)}" alt="${esc(l.named ? title + ' – ' + g.full : '')}" width="800" height="800" data-ph="${esc(BD.placeholder(g, TYPES[l.type] || 'Product', 40, 'width:46%;border-top-width:7px;padding:18px'))}">`}
           <span class="tag" style="background:${st.c}">${st.label}</span><span class="pd-sku">Code ${esc(l.id)}${lineParam ? ' · line ' + esc(lineParam) : cardParam ? ' · card ' + esc(cardParam) : ''}</span></div>
         <div class="pd-info">
           <div style="display:flex;flex-direction:column;gap:8px">
