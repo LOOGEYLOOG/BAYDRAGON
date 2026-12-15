@@ -57,3 +57,11 @@ image_identifier,image_url,source_page,download_status
 991200181,https://cdn.baydragon.co.nz/resources/images/stock/01/item/991200181_small.jpg,https://baydragon.co.nz/,not downloaded
 991200182,https://cdn.baydragon.co.nz/resources/images/stock/01/item/991200182_small.jpg,https://baydragon.co.nz/,not downloaded
 15313,https://cdn.baydragon.co.nz/resources/images/stock/01/line/15313_large.jpg,https://baydragon.co.nz/category/01/line/0114010007015313,not downloaded
+logo,https://baydragon.co.nz/resources/images/page/baydragon_logo.jpg,https://baydragon.co.nz/,site image
+visa,https://baydragon.co.nz/resources/images/page/sign/visa.gif,https://baydragon.co.nz/,site image
+mastercard,https://baydragon.co.nz/resources/images/page/sign/mcard.gif,https://baydragon.co.nz/,site image
+amex,https://baydragon.co.nz/resources/images/page/sign/amex.gif,https://baydragon.co.nz/,site image
+bank,https://baydragon.co.nz/resources/images/page/sign/cash.gif,https://baydragon.co.nz/,site image
+afterpay,https://baydragon.co.nz/resources/images/afterpay/afterpay_loop.svg,https://baydragon.co.nz/,site image
+laybuy,https://baydragon.co.nz/resources/images/laybuy/laybuy_logo.jpg,https://baydragon.co.nz/,site image
+facebook,https://baydragon.co.nz/resources/images/page/sign/facebook.jpg,https://baydragon.co.nz/,site image

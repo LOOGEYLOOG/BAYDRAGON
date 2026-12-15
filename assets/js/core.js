@@ -2,6 +2,7 @@
 (function () {
   'use strict';
   const DATA = window.BD_DATA || { products: [], singles: [], legacy: {} };
+  const SITE = DATA.site || {}; // logo, payment and social images from the current site
 
   // ---------- Reference data ----------
   const GAMES = {
@@ -299,11 +300,11 @@
           <div><h4>Help</h4><a href="help.html">FAQ</a><a href="help.html#shipping">Shipping</a><a href="help.html#payment">Payment options</a><a href="help.html#loyalty">Bonus points & credit</a><a href="policies.html#refunds">Refunds</a><a href="policies.html#terms">Conditions of use</a><a href="policies.html#privacy">Privacy</a><a href="redirects.html">URL redirect map</a></div>
           <div><h4>New stock alerts</h4><p class="muted" style="margin:0 0 10px;font-size:13px;line-height:1.45">Pre‑order openings, restocks and exclusive deals, once a week.</p>
             <form class="news" id="newsletter"><label class="sr-only" for="news-email">Email</label><input class="input" id="news-email" type="email" required placeholder="you@example.com"><button class="btn btn-sm">Join</button></form>
-            <p style="margin:12px 0 0"><a href="https://www.facebook.com/pages/Baydragon-NZ/217342234950696" rel="noopener" target="_blank" style="display:inline;color:#5b5560">Facebook ↗</a></p></div>
+            <p style="margin:12px 0 0"><a class="fb" href="https://www.facebook.com/pages/Baydragon-NZ/217342234950696" rel="noopener" target="_blank">${SITE.facebook ? `<img src="${SITE.facebook}" alt="" width="20" height="20">` : ''}Baydragon on Facebook ↗</a></p></div>
         </div>
         <div class="wrap foot-base">
-          <span class="foot-word">BAYDRAGON</span>
-          <div class="pay" aria-label="We accept">${['Visa', 'Mastercard', 'Amex', 'Afterpay', 'Laybuy', 'Bank transfer', 'Store credit'].map(x => `<span>${x}</span>`).join('')}</div>
+          ${SITE.logo ? `<img class="foot-logo" src="${SITE.logo}" alt="Baydragon" height="44" data-ph="${esc('<span class="foot-word">BAYDRAGON</span>')}">` : '<span class="foot-word">BAYDRAGON</span>'}
+          <div class="pay" aria-label="We accept">${[['Visa', 'visa'], ['Mastercard', 'mastercard'], ['Amex', 'amex'], ['Afterpay', 'afterpay'], ['Laybuy', 'laybuy'], ['Bank transfer', 'bank'], ['Store credit']].map(([x, k]) => k && SITE[k] ? `<a href="help.html#payment" class="pay-logo"><img src="${SITE[k]}" alt="${x}" height="22" data-ph="${esc('<span>' + x + '</span>')}"></a>` : `<span>${x}</span>`).join('')}</div>
           <span style="color:#8a8490;font-size:13px">© BK 2002 Ltd · Prices in NZD incl. GST</span>
         </div>
       </footer>`;
