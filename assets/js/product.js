@@ -28,21 +28,64 @@
 
   const setMeta = (sel, attr, val) => { const el = document.head.querySelector(sel); if (el) el.setAttribute(attr, val); };
 
-  // ---------- Legacy-only product (known URL, not yet in the new catalogue) ----------
+  const lineParam = BD.params().get('line') || '', cardParam = BD.params().get('card') || '';
+  const LEGACY_SITE = 'https://www.baydragon.co.nz';
+  const CDN = 'https://cdn.baydragon.co.nz/resources/images/stock/';
+  // Stock lines and singles recorded against this product code
+  function variantsHtml(item, g) {
+    const lines = item.lines || [], cards = item.cards || [];
+    if (!lines.length && !cards.length) return '';
+    const cur = lineParam ? 'l' + lineParam : cardParam ? 'c' + cardParam : 'main';
+    const link = (key, href, label, sub, img) => `<a href="${href}"${key === cur ? ' aria-current="true"' : ''}>
+      <span class="v-ph" style="background:${g.t};color:${g.c}">${img ? `<img src="${esc(img)}" alt="" loading="lazy" data-ph="${esc(g.m)}">` : esc(g.m)}</span>
+      <span style="display:flex;flex-direction:column;gap:2px;min-width:0"><b style="font-size:13px">${label}</b><span class="mono muted" style="font-size:11px">${sub}</span></span></a>`;
+    const base = 'product.html?id=' + encodeURIComponent(item.id);
+    return `<section class="section" style="padding-top:0"><div class="card" style="padding:22px;display:flex;flex-direction:column;gap:14px">
+      <div class="row" style="justify-content:space-between;align-items:baseline"><h2 class="h3" style="margin:0">Stock lines &amp; singles</h2><span class="muted" style="font-size:12px">${lines.length} stock line${lines.length === 1 ? '' : 's'} · ${cards.length} single${cards.length === 1 ? '' : 's'}</span></div>
+      <div class="variants">
+        ${link('main', base, 'Main product', esc(item.id), item.img)}
+        ${lines.map(l => link('l' + l, base + '&line=' + encodeURIComponent(l), 'Stock line ' + esc(l), 'Photo of this exact copy', `${CDN}${item.id.slice(0, 2)}/line/${l}_large.jpg`)).join('')}
+        ${cards.map(c => link('c' + c, base + '&card=' + encodeURIComponent(c), 'Single · card ' + esc(c), 'Graded or individual card', '')).join('')}
+      </div></div></section>`;
+  }
+
+  // ---------- Catalogue listing (legacy product waiting for price and stock) ----------
   if (!p) {
-    const legacyPath = Object.keys(BD.DATA.legacy).find(k => BD.DATA.legacy[k].split(':')[0] === id);
-    if (legacyPath && /^\d{11}$/.test(id)) {
-      const cat = id.slice(0, 2), brand = id.slice(2, 4), g = game(cat === '10' ? 'sports' : cat === '01' ? BD.LEGACY_BRAND[brand] || 'other' : 'other');
-      const img = `https://cdn.baydragon.co.nz/resources/images/stock/${cat}/item/${id.slice(2)}_small.jpg`;
-      document.title = `Product ${id} | Baydragon NZ`;
-      root.innerHTML = `<div class="pd">
-        <div class="pd-media" style="background:${g.t}"><img src="${img}" alt="" data-ph="${esc(BD.placeholder(g, BD.LEGACY_CAT[cat] || 'Product', 40))}" style="max-width:60%"><span class="pd-sku">ID ${esc(id)}</span></div>
+    const l = BD.listingById[id];
+    if (l) {
+      const g = game(l.game), st = STATUS[l.status] || STATUS.listed;
+      const legacyPath = (lineParam && BD.legacyPathOf[l.id + ':' + lineParam]) || (cardParam && BD.legacyPathOf[l.id + ':' + cardParam]) || l.legacy;
+      const img = lineParam ? `${CDN}${l.id.slice(0, 2)}/line/${lineParam}_large.jpg` : l.img;
+      const title = l.name + (lineParam ? ' · stock line ' + lineParam : cardParam ? ' · card ' + cardParam : '');
+      const url = SITE + 'product.html?id=' + l.id + (lineParam ? '&line=' + lineParam : cardParam ? '&card=' + cardParam : '');
+      document.title = `${title} | ${g.full} NZ | Baydragon`;
+      setMeta('meta[name="description"]', 'content', `${title} – ${g.full} at Baydragon NZ. Ask us for price and availability, or visit our Botany and Blockhouse Bay stores.`);
+      setMeta('link[rel="canonical"]', 'href', url);
+      if (!l.named) { const r = document.createElement('meta'); r.name = 'robots'; r.content = 'noindex'; document.head.appendChild(r); }
+      $('#crumbs').insertAdjacentHTML('beforeend', `<span>/</span><a href="shop.html?game=${l.game}">${esc(g.label)}</a><span>/</span><span>${esc(l.name)}</span>`);
+      root.innerHTML = `<article class="pd">
+        <div class="pd-media" style="background:${g.t}">${cardParam ? BD.placeholder(g, 'Single card', 40, 'width:46%;border-top-width:7px;padding:18px') : `<img src="${esc(img)}" alt="${esc(l.named ? title + ' – ' + g.full : '')}" width="800" height="800" data-ph="${esc(BD.placeholder(g, TYPES[l.type] || 'Product', 40, 'width:46%;border-top-width:7px;padding:18px'))}">`}
+          <span class="tag" style="background:${st.c}">${st.label}</span><span class="pd-sku">Code ${esc(l.id)}${lineParam ? ' · line ' + esc(lineParam) : cardParam ? ' · card ' + esc(cardParam) : ''}</span></div>
         <div class="pd-info">
-          <span class="eyebrow" style="color:${g.c};font-weight:700">${esc(BD.LEGACY_CAT[cat] || 'Product')} · ${esc(g.label)}</span>
-          <h1 class="pd-title">This product is moving to our new store</h1>
-          <p class="muted" style="margin:0;line-height:1.6">We're still bringing product <b class="mono">${esc(id)}</b> across from the old site. You can still view and order it on the current listing, or search the new store for it.</p>
-          <div class="row"><a class="btn" href="https://www.baydragon.co.nz${legacyPath}" rel="noopener">View current listing ↗</a><a class="btn btn-ghost" href="shop.html?game=${Object.keys(BD.GAMES).find(k => BD.GAMES[k] === g)}">Browse ${esc(g.label)}</a></div>
-        </div></div>`;
+          <div style="display:flex;flex-direction:column;gap:8px">
+            <span class="mono" style="font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:${g.c};font-weight:700">${esc(g.label)} · ${esc(TYPES[l.type] || 'Product')}</span>
+            <h1 class="pd-title">${esc(title)}</h1>
+            ${l.named ? '' : '<span class="note">Product name, price and stock still to come from the stock system</span>'}
+          </div>
+          <div class="box" style="gap:8px">
+            <b style="font-size:16px">Price on request</b>
+            <span style="font-size:13px;line-height:1.55;color:#5b5560">This item is in our catalogue but its price and live stock aren't on the new site yet. Ask us, or check the current listing on our existing store.</span>
+          </div>
+          <div class="row">
+            <a class="btn" href="stores.html">Ask about this item</a>
+            ${legacyPath ? `<a class="btn btn-ghost" href="${LEGACY_SITE + esc(legacyPath)}" rel="noopener">Current listing ↗</a>` : ''}
+          </div>
+          <div class="specs">${[['Game', g.full], ['Department', BD.DEPTS[l.dept] || 'Trading card games'], ['Product type', TYPES[l.type] || 'Product'], ['Product code', l.id],
+            ...(lineParam ? [['Stock line', lineParam]] : []), ...(cardParam ? [['Card ID', cardParam]] : []), ['Old address', legacyPath || '–']].map(([k, v]) => `<div><span>${k}</span><b style="overflow-wrap:anywhere">${esc(v)}</b></div>`).join('')}</div>
+        </div></article>`;
+      root.insertAdjacentHTML('afterend', variantsHtml(l, g));
+      const rel = BD.catalogue.filter(x => x.game === l.game && x.id !== l.id).slice(0, 6);
+      if (rel.length) { $('#related-wrap').hidden = false; $('#related-h').textContent = 'More ' + g.label; $('#related').innerHTML = rel.map(BD.productCard).join(''); }
       return;
     }
     document.title = 'Product not found | Baydragon NZ';
@@ -159,6 +202,7 @@
     };
   }
   render();
+  root.insertAdjacentHTML('afterend', variantsHtml(p, g));
 
   const rel = BD.products.filter(x => x.game === p.game && x.id !== p.id).slice(0, 6);
   if (rel.length) { $('#related-wrap').hidden = false; $('#related-h').textContent = 'More ' + g.label; $('#related').innerHTML = rel.map(BD.productCard).join(''); }

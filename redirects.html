@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en-NZ">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>URL redirect map | Baydragon site migration</title>
+<meta name="description" content="Every discovered Baydragon product, stock line and single URL, with the new address it redirects to.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#e8501f">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+<div id="bd-header"></div>
+<main id="main" class="wrap">
+  <div class="page-head">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span>/</span><span>URL redirect map</span></nav>
+    <span class="eyebrow" style="color:var(--brand-d)">Internal · site migration</span>
+    <h1 class="h2">URL redirect map</h1>
+    <p class="lead">Every URL in the discovered list, and the page it now opens. <code>404.html</code> does these redirects on GitHub Pages; use the CSV to set up server 301s when the site moves to its own host.</p>
+  </div>
+  <section class="section" style="padding-top:0;display:flex;flex-direction:column;gap:14px">
+    <div id="stats" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:10px"></div>
+    <div class="row" style="gap:10px;align-items:center">
+      <div class="dept-tabs" id="kinds" role="group" aria-label="URL type"></div>
+      <label class="check" style="width:auto" id="f-missing"><input type="checkbox" id="missing" class="sr-only"><span class="box" aria-hidden="true"></span><span class="lbl">Needs a product name</span></label>
+      <label class="sr-only" for="mq">Filter rows</label>
+      <input class="input" id="mq" type="search" placeholder="Filter by product code, game or URL…" style="flex:1;min-width:240px">
+      <button class="btn" id="dl">Download CSV</button>
+    </div>
+    <div class="card" style="overflow-x:auto;padding:0">
+      <table class="map-table">
+        <thead><tr><th scope="col">Type</th><th scope="col">Product code</th><th scope="col">Game</th><th scope="col">Old URL</th><th scope="col">New URL</th><th scope="col">Name</th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
+    <div class="row" style="justify-content:space-between;align-items:center">
+      <span class="muted" id="range" style="font-size:12px"></span>
+      <div class="row" style="gap:6px;align-items:center"><button class="btn btn-sm btn-ghost" id="prev" aria-label="Previous page">←</button><b id="page" style="font-size:13px"></b><button class="btn btn-sm btn-ghost" id="next" aria-label="Next page">→</button></div>
+    </div>
+  </section>
+</main>
+<div id="bd-footer"></div>
+<script src="data/catalogue.js"></script>
+<script src="assets/js/core.js"></script>
+<script src="assets/js/redirects.js"></script>
+</body>
+</html>
