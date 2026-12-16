@@ -272,7 +272,7 @@
       <a class="sr-only" href="#main">Skip to content</a>
       <div class="ticker" aria-hidden="true"><div class="ticker-run">${[...TICKER, ...TICKER].map(t => `<span>${esc(t)}</span>`).join('')}</div></div>
       <header class="site-header"><div class="wrap">
-        <a class="logo" href="index.html" aria-label="Baydragon home"><div class="logo-mark"><span>B</span></div><span class="logo-word">BAYDRAGON</span></a>
+        <a class="logo" href="index.html" aria-label="Baydragon home">${SITE.logo ? `<img src="${SITE.logo}" alt="Baydragon" height="40" data-ph="${esc('<div class="logo-mark"><span>B</span></div><span class="logo-word">BAYDRAGON</span>')}">` : '<div class="logo-mark"><span>B</span></div><span class="logo-word">BAYDRAGON</span>'}</a>
         <nav class="main-nav" id="main-nav" aria-label="Main">${NAV.map(([l, h]) => `<a href="${h}"${h.split('?')[0] === here && !h.includes('?') ? ' aria-current="page"' : ''}>${l}</a>`).join('')}</nav>
         <form class="search" action="shop.html" role="search">
           <span aria-hidden="true" style="color:#8a8490">⌕</span>
