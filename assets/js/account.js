@@ -60,7 +60,7 @@
   function dashboard(a) {
     $('#title').textContent = 'Kia ora, ' + a.name.split(' ')[0];
     const convertable = Math.floor((a.points || 0) / PTS_PER_DOLLAR) * PTS_PER_DOLLAR;
-    const ship = { standard: 'NZ courier', rural: 'Rural courier', cards: 'Card post', 'collect-botany': 'Collect · Botany', 'collect-bbay': 'Collect · Blockhouse Bay' };
+    const ship = { standard: 'NZ courier', rural: 'Rural courier', cards: 'Card post', 'collect-botany': 'Collect · Botany' };
     root.innerHTML = `<div style="display:flex;flex-direction:column;gap:16px">
       <div class="duo" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))">
         <div class="dark" style="gap:6px"><span class="eyebrow">Bonus points</span><b style="font-size:40px;font-weight:900;letter-spacing:-.03em">${a.points || 0}</b><span style="color:#b3adb8;font-size:13px">${PTS_PER_DOLLAR} points = $1.00 store credit</span>

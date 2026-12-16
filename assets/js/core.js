@@ -62,10 +62,8 @@
   const STORES = [
     { key: 'botany', name: 'Botany', addr: 'Unit 41a, 277 Te Irirangi Drive, Flat Bush, Auckland 2019', phone: '09 279 9192', tel: 'tel:+6492799192',
       map: 'https://www.google.com/maps/search/?api=1&query=277+Te+Irirangi+Drive+Flat+Bush+Auckland',
-      hours: [['Mon–Thu', '11am – 6pm'], ['Friday', '11am – 10pm'], ['Sat–Sun', '10am – 6pm']] },
-    { key: 'bbay', name: 'Blockhouse Bay', addr: '533 Blockhouse Bay Road, Blockhouse Bay, Auckland 0600', phone: '09 627 9375', tel: 'tel:+6496279375',
-      map: 'https://www.google.com/maps/search/?api=1&query=533+Blockhouse+Bay+Road+Auckland',
-      hours: [['Mon–Thu', '11am – 6pm'], ['Friday', '11am – 10pm'], ['Sat–Sun', '10am – 6pm']] },
+      hours: [['Mon–Thu', '11am – 6pm'], ['Friday', '11am – 10pm'], ['Sat–Sun', '10am – 6pm']],
+      photo: 'assets/img/botany-storefront.webp', photoAlt: 'Baydragon storefront at 277 Te Irirangi Drive, Botany' },
   ];
   const SHIPPING = { standard: 6.5, rural: 11.5, cards: 2.5, freeOver: 150 };
 
@@ -196,7 +194,7 @@
   // ---------- Product card ----------
   function listingCard(p) {
     const g = game(p.game), st = STATUS[p.status] || STATUS.listed;
-    const media = `<img src="${esc(p.img)}" alt="${esc(p.named ? p.name + ' – ' + g.full + ' NZ' : '')}" width="400" height="448" loading="lazy" decoding="async" data-ph="${esc(placeholder(g, TYPES[p.type] || 'Product'))}">`;
+    const media = p.img ? `<img src="${esc(p.img)}" alt="${esc(p.named ? p.name + ' – ' + g.full + ' NZ' : '')}" width="400" height="448" loading="lazy" decoding="async" data-ph="${esc(placeholder(g, TYPES[p.type] || 'Product'))}">` : placeholder(g, TYPES[p.type] || 'Product');
     return `<article class="p p-listing">
       <a class="p-img" href="${productUrl(p)}" style="background:${g.t}" tabindex="-1" aria-hidden="true">${media}<span class="tag" style="background:${st.c}">${st.label}</span></a>
       <div class="p-body">
@@ -244,7 +242,7 @@
 
   function storeCard(s, withHours) {
     return `<div class="store">
-      <div class="store-photo">storefront photo</div>
+      ${s.photo ? `<img class="store-photo" src="${s.photo}" alt="${esc(s.photoAlt || s.name)}" loading="lazy">` : '<div class="store-photo">storefront photo</div>'}
       <div class="store-body">
         <div class="store-name">${esc(s.name)}</div>
         <div style="font-size:13px;line-height:1.45;color:#5b5560">${esc(s.addr)}</div>
@@ -261,7 +259,7 @@
   // ---------- Header / footer ----------
   const NAV = [
     ['Shop', 'shop.html'], ['Singles', 'singles.html'], ['Pre‑orders', 'shop.html?status=pre-order'],
-    ['Sell to us', 'sell.html'], ['Events', 'events.html'], ['Stores', 'stores.html'],
+    ['Sell to us', 'sell.html'], ['Events', 'events.html'], ['Store', 'stores.html'],
   ];
   const TICKER = ['Pre‑orders open: One Piece OP‑20, Gundam, Marvel: Darkhold Destiny', 'Just released: Pokémon Mega Forces tins', 'We ship twice a day, NZ‑wide', 'Trade in your Magic, Yu‑Gi‑Oh! and Pokémon singles', 'Free shipping on orders over $150', 'Earn bonus points on every eligible purchase'];
 

@@ -44,7 +44,7 @@
       <div class="row" style="justify-content:space-between;align-items:baseline"><h2 class="h3" style="margin:0">Stock lines &amp; singles</h2><span class="muted" style="font-size:12px">${lines.length} stock line${lines.length === 1 ? '' : 's'} · ${cards.length} single${cards.length === 1 ? '' : 's'}</span></div>
       <div class="variants">
         ${link('main', base, 'Main product', esc(item.id), item.img)}
-        ${lines.map(l => link('l' + l, base + '&line=' + encodeURIComponent(l), 'Stock line ' + esc(l), 'Photo of this exact copy', `${CDN}${item.id.slice(0, 2)}/line/${l}_large.jpg`)).join('')}
+        ${lines.map(l => link('l' + l, base + '&line=' + encodeURIComponent(l), 'Stock line ' + esc(l), 'Stock line', '')).join('')}
         ${cards.map(c => link('c' + c, base + '&card=' + encodeURIComponent(c), 'Single · card ' + esc(c), 'Graded or individual card', '')).join('')}
       </div></div></section>`;
   }
@@ -55,16 +55,16 @@
     if (l) {
       const g = game(l.game), st = STATUS[l.status] || STATUS.listed;
       const legacyPath = (lineParam && BD.legacyPathOf[l.id + ':' + lineParam]) || (cardParam && BD.legacyPathOf[l.id + ':' + cardParam]) || l.legacy;
-      const img = lineParam ? `${CDN}${l.id.slice(0, 2)}/line/${lineParam}_large.jpg` : l.img;
+      const img = lineParam ? '' : l.img;
       const title = l.name + (lineParam ? ' · stock line ' + lineParam : cardParam ? ' · card ' + cardParam : '');
       const url = SITE + 'product.html?id=' + l.id + (lineParam ? '&line=' + lineParam : cardParam ? '&card=' + cardParam : '');
       document.title = `${title} | ${g.full} NZ | Baydragon`;
-      setMeta('meta[name="description"]', 'content', `${title} – ${g.full} at Baydragon NZ. Ask us for price and availability, or visit our Botany and Blockhouse Bay stores.`);
+      setMeta('meta[name="description"]', 'content', `${title} – ${g.full} at Baydragon NZ. Ask us for price and availability, or visit our Botany store.`);
       setMeta('link[rel="canonical"]', 'href', url);
       if (!l.named) { const r = document.createElement('meta'); r.name = 'robots'; r.content = 'noindex'; document.head.appendChild(r); }
       $('#crumbs').insertAdjacentHTML('beforeend', `<span>/</span><a href="shop.html?game=${l.game}">${esc(g.label)}</a><span>/</span><span>${esc(l.name)}</span>`);
       root.innerHTML = `<article class="pd">
-        <div class="pd-media" style="background:${g.t}">${cardParam ? BD.placeholder(g, 'Single card', 40, 'width:46%;border-top-width:7px;padding:18px') : `<img src="${esc(img)}" alt="${esc(l.named ? title + ' – ' + g.full : '')}" width="800" height="800" data-ph="${esc(BD.placeholder(g, TYPES[l.type] || 'Product', 40, 'width:46%;border-top-width:7px;padding:18px'))}">`}
+        <div class="pd-media" style="background:${g.t}">${cardParam || !img ? BD.placeholder(g, cardParam ? 'Single card' : TYPES[l.type] || 'Product', 40, 'width:46%;border-top-width:7px;padding:18px') : `<img src="${esc(img)}" alt="${esc(l.named ? title + ' – ' + g.full : '')}" width="800" height="800" data-ph="${esc(BD.placeholder(g, TYPES[l.type] || 'Product', 40, 'width:46%;border-top-width:7px;padding:18px'))}">`}
           <span class="tag" style="background:${st.c}">${st.label}</span><span class="pd-sku">Code ${esc(l.id)}${lineParam ? ' · line ' + esc(lineParam) : cardParam ? ' · card ' + esc(cardParam) : ''}</span></div>
         <div class="pd-info">
           <div style="display:flex;flex-direction:column;gap:8px">
@@ -159,7 +159,7 @@
           <span>Pay in full, or secure it with a 20% deposit (${money(sub * .2)}) and pay the balance before release. We ship on release day; cancel for a full refund any time before it ships.</span>
         </div>` : `<div class="box">
           <div class="row" style="gap:8px"><span style="width:9px;height:9px;border-radius:999px;background:${si.color}"></span><b style="font-size:15px;color:${si.color}">${soldOut ? 'Sold out — order now on backorder' : si.line + (p.total <= 3 ? ' — order soon' : ' · ready to ship')}</b></div>
-          <div class="stores3">${[['Online warehouse', p.stock[0]], ['Botany store', p.stock[1]], ['Blockhouse Bay', p.stock[2]]].map(([l, q]) => `<div><span>${l}</span><b style="color:${qc(q)}">${q === 0 ? 'Sold out' : q}</b></div>`).join('')}</div>
+          <div class="stores3">${[['Online warehouse', p.stock[0]], ['Botany store', p.stock[1]]].map(([l, q]) => `<div><span>${l}</span><b style="color:${qc(q)}">${q === 0 ? 'Sold out' : q}</b></div>`).join('')}</div>
           ${soldOut ? '<span style="font-size:12px;color:#6b6570">Backorders ship as soon as our next delivery lands. We\'ll email you with an ETA.</span>' : ''}
         </div>`}
         <div class="row" style="align-items:stretch">
@@ -173,7 +173,6 @@
             <div><b>${isPre ? 'NZ courier on release day' : 'Standard NZ courier'}</b><b style="text-align:right">${free ? 'Free' : money(BD.SHIPPING.standard)}</b><small>${isPre ? 'Dispatched ' + (p.rel ? BD.fmtDate(p.rel) : 'on release') + ' · 1–3 working days after' : 'Order by 2pm, ships ' + BD.fmtDate(ship, { weekday: 'short', day: 'numeric', month: 'short' }) + ' · 1–3 working days'}</small></div>
             <div><b>Rural delivery</b><b style="text-align:right">${free ? '+$5.00' : money(BD.SHIPPING.rural)}</b><small>Add 1–2 working days</small></div>
             <div><b>Click & collect · Botany</b><b style="text-align:right">Free</b><small>${isPre ? 'Ready from release day' : p.stock[1] ? 'Ready in 2 hours' : 'Ready in 1–2 days'}</small></div>
-            <div><b>Click & collect · Blockhouse Bay</b><b style="text-align:right">Free</b><small>${isPre ? 'Ready from release day' : p.stock[2] ? 'Ready in 2 hours' : 'Ready in 1–2 days'}</small></div>
           </div>
         </div>
         <a href="mailto:?subject=${encodeURIComponent(p.name + ' at Baydragon')}&body=${encodeURIComponent('Check this out: ' + url)}" style="font-size:13px;font-weight:700">Email this to a friend →</a>
