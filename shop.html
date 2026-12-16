@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Shop all stock – Trading cards, booster boxes & accessories NZ | Baydragon</title>
-<meta name="description" content="Browse Baydragon's full range: Pokémon, Magic, Yu‑Gi‑Oh!, One Piece, Riftbound, Gundam and more. Filter by game, product type and availability. NZ‑wide shipping.">
+<meta name="description" content="Browse Baydragon's full range: Pokémon, Magic, Yu‑Gi‑Oh!, One Piece, Riftbound, Gundam and more. Filter by department, game, product type and availability. NZ‑wide shipping.">
 <link rel="canonical" href="https://www.baydragon.co.nz/shop.html">
 <meta name="theme-color" content="#e8501f">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
@@ -18,13 +18,15 @@
   <div class="page-head" style="padding-bottom:8px">
     <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span>/</span><span id="crumb">Shop</span></nav>
   </div>
-  <section style="padding:4px 0 20px" aria-label="Shop by game"><div class="chips" id="game-chips"></div></section>
+  <section style="padding:4px 0 14px" aria-label="Department"><div class="dept-tabs" id="dept-tabs" role="group" aria-label="Department"></div></section>
+  <section style="padding:0 0 20px" aria-label="Shop by game"><div class="chips" id="game-chips"></div></section>
 
   <section class="shop section" id="shop">
     <aside class="filters card" id="filters" aria-label="Filters">
       <div class="filters-head"><span style="font-weight:900;font-stretch:112%;font-size:17px">Filters</span><button class="link-btn" data-clear>Clear all</button></div>
       <div style="display:flex;flex-direction:column;gap:8px"><span class="eyebrow">Availability</span><div class="seg" id="f-status"></div></div>
       <label class="check" id="f-sale"><span class="box"></span><span class="lbl">On special</span><span class="n" id="sale-n"></span></label>
+      <button class="check" id="f-priced" aria-pressed="false"><span class="box"></span><span class="lbl">Priced items only</span><span class="n" id="priced-n"></span></button>
       <div class="checks"><span class="eyebrow" style="margin-bottom:6px">Product type</span><div id="f-type"></div></div>
       <div class="checks"><span class="eyebrow" style="margin-bottom:6px">Game</span><div id="f-game"></div></div>
       <div class="checks"><span class="eyebrow" style="margin-bottom:6px">Price</span>

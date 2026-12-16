@@ -1,4 +1,5 @@
 User-agent: *
 Disallow: /cart.html
 Disallow: /account.html
+Disallow: /redirects.html
 Sitemap: https://www.baydragon.co.nz/sitemap.xml

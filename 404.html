@@ -10,6 +10,7 @@
      /category/01/item/01050100868
      /category/01/line/0105010085215196
      /category/01/brand/05/single/01050100234/19232
+     /category/06/item/06170100002   (board games; 08 = miniatures, 10 = sports cards)
      /help/faq ; /tcg ; /category/01/brand/05/items
    (sometimes with ;jsessionid=… attached). Each one is sent to its page on the new site.
    Works at the domain root and under a GitHub Pages project path. */
@@ -19,11 +20,19 @@
   var base = cut >= 0 ? path.slice(0, cut + 1) : path.replace(/[^/]*$/, '');
   var rest = cut >= 0 ? path.slice(cut) : '';
   var to = null, m;
+  var BRANDS = { '01': 'magic', '02': 'yugioh', '03': 'final-fantasy', '04': 'dbs-fusion', '05': 'pokemon', '06': 'sorcery', '07': 'vs-system',
+    '08': 'battle-spirits', '09': 'shadowverse', '10': 'lorcana', '11': 'ufs', '12': 'one-piece', '14': 'japan', '15': 'dbs-masters',
+    '16': 'grand-archive', '17': 'gundam', '18': 'vanguard', '19': 'other', '20': 'star-wars', '21': 'force-of-will', '22': 'weiss',
+    '23': 'bushiroad', '24': 'keyforge', '25': 'fab', '26': 'digimon', '27': 'metazoo', '28': 'riftbound', '29': 'cyberpunk', '30': 'naruto',
+    '98': 'accessories', '99': 'accessories' };
   if ((m = rest.match(/^\/category\/\d+\/item\/(\d{11})/))) to = 'product.html?id=' + m[1];
-  else if ((m = rest.match(/^\/category\/\d+\/line\/(\d{11})\d+/))) to = 'product.html?id=' + m[1];
-  else if ((m = rest.match(/^\/category\/\d+\/brand\/(\d+)\/single\//))) to = 'singles.html?game=' + ({ '01': 'magic', '02': 'yugioh', '05': 'pokemon' }[m[1]] || '');
-  else if ((m = rest.match(/^\/category\/01\/brand\/(\d+)/))) to = 'shop.html?game=' + ({ '01': 'magic', '02': 'yugioh', '05': 'pokemon', '12': 'one-piece', '17': 'gundam', '99': 'accessories' }[m[1]] || '');
-  else if (/^\/category\/10/.test(rest)) to = 'shop.html?game=sports';
+  else if ((m = rest.match(/^\/category\/\d+\/line\/(\d{11})(\d+)/))) to = 'product.html?id=' + m[1] + '&line=' + m[2];
+  else if ((m = rest.match(/^\/category\/\d+\/brand\/\d+\/single\/(\d{11})\/(\d+)/))) to = 'product.html?id=' + m[1] + '&card=' + m[2];
+  else if ((m = rest.match(/^\/category\/\d+\/brand\/(\d+)\/singles/))) to = 'singles.html?game=' + ({ '01': 'magic', '02': 'yugioh', '05': 'pokemon' }[m[1]] || '');
+  else if ((m = rest.match(/^\/category\/01\/brand\/(\d+)/))) to = 'shop.html?game=' + (BRANDS[m[1]] || '');
+  else if (/^\/category\/10/.test(rest)) to = 'shop.html?dept=sports';
+  else if (/^\/category\/06/.test(rest)) to = 'shop.html?dept=board-games';
+  else if (/^\/category\/08/.test(rest)) to = 'shop.html?dept=miniatures';
   else if (/^\/(category|tcg)/.test(rest)) to = 'shop.html';
   else if (/^\/help/.test(rest)) to = 'help.html';
   else if (/^\/events/.test(rest)) to = 'events.html';

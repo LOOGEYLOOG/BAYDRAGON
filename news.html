@@ -31,7 +31,7 @@
   // Sample posts built from the catalogue. Swap for the news feed / CMS during migration.
   const by = (pred) => products.filter(pred);
   const posts = [
-    { date: '2026-12-12', tag: 'New stock', title: 'Pokémon Mega Forces tins have landed', body: 'Dragonite ex, Darkrai ex and Zeraora ex tins are on the shelves at both stores and ready to ship.', items: by(p => /Mega Forces/.test(p.name)), link: 'shop.html?q=mega%20forces' },
+    { date: '2026-12-12', tag: 'New stock', title: 'Pokémon Mega Forces tins have landed', body: 'Dragonite ex, Darkrai ex and Zeraora ex tins are on the shelves in Botany and ready to ship.', items: by(p => /Mega Forces/.test(p.name)), link: 'shop.html?q=mega%20forces' },
     { date: '2026-12-08', tag: 'Pre‑orders open', title: 'Marvel: Darkhold Destiny pre‑orders are open', body: 'Booster displays, collector boosters, bundles and Commander decks. Lock in your allocation now, or put down a 20% deposit.', items: by(p => /Darkhold/.test(p.name)), link: 'shop.html?q=darkhold' },
     { date: '2026-12-05', tag: 'Pre‑orders open', title: 'One Piece OP‑20, EB‑06 and PEB‑01 up for pre‑order', body: 'The next One Piece Card Game releases are open for pre‑order with release‑day shipping.', items: by(p => p.game === 'one-piece' && p.status === 'pre-order'), link: 'shop.html?game=one-piece&status=pre-order' },
     { date: '2026-12-01', tag: 'Store news', title: 'Summer events calendar is live', body: 'Holiday booster draft, prereleases and all our weekly league nights. Reserve your spot online.', items: [], link: 'events.html' },
